@@ -1,0 +1,10 @@
+# SkillCorner data (clone it separately, see README) and everything derived from it
+opendata
+cache
+scout_app/public/reports.json
+scout_app/public/examples/
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/

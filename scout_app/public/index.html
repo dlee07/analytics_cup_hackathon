@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1413">
+  <meta name="description" content="Explore how A-League teams defend nine open-play attacking patterns.">
+  <title>Opposition Scout</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/scout.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/"><i aria-hidden="true"></i> Opposition Scout</a>
+    <span id="edition">A-League Men <b>·</b> 2024/25</span>
+  </header>
+  <main id="main">
+    <div class="pitch" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b></div>
+    <section class="intro" id="intro">
+      <h1>Scouting<br>reports<span>.</span></h1>
+      <p class="deck">See which attacking patterns trouble each defence.</p>
+    </section>
+    <div class="picker" id="picker">
+      <div class="select-wrap"><select id="team" aria-label="Defending team" disabled><option value="">Loading teams…</option></select></div>
+      <p id="load-error" role="alert" hidden></p>
+    </div>
+    <div id="report" hidden></div>
+  </main>
+  <footer><span id="coverage"></span></footer>
+</body>
+</html>
