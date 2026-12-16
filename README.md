@@ -1,5 +1,7 @@
 # Defensive integrity and danger: which attacking patterns break a defence?
 
+**Authors:** Daniel Lee ([@dlee07](https://github.com/dlee07)) and Ilya Yurchenko ([@misoverfitting](https://github.com/misoverfitting))
+
 ## The question
 
 Can tracking data measure how well a defensive shape holds, and which open-play attacks break it? We build two scores per moment and brief on each A-League Men defence in SkillCorner's 2024/25 open data (20 matches).
@@ -49,7 +51,7 @@ Can tracking data measure how well a defensive shape holds, and which open-play 
 
 **Danger attribution.** Each defender alone is moved to the best spot he could have reached, and danger at the pattern's end is recomputed; the largest cut names him. Reach is a disc centred where momentum carries him, radius ½·a_max·t², capped at v_max·t. As in the scouting app, t is the **move window**, the pattern's first to last frame; carries, lacking reviewed take-on frames, use a **1 s look-back**. The named defender ends up nearer the ball 2 s later than his distance now predicts (within-action ρ 0.130; 1 s method 0.153).
 
-**Worked example: Auckland FC** (7 matches). 17.5% of pattern actions they faced ended in high danger, fourth-lowest of 13. Runs in behind and carries reach high danger as often as league-wide but add more danger when they do (+0.039 and +0.055, against +0.028 and +0.039). Overlaps lead to a shot 23% of the time (league 15%). D. Hall (RCB) is named 1.6× as often as other centre-backs, in 18 high-danger actions, mostly carries and runs; H. Sakai (RB) 1.2×. Leads for video review, not verdicts.
+**Worked example: Auckland FC** (7 matches). 17.5% of pattern actions they faced ended in high danger, fourth-lowest of 13. Runs in behind and carries reach high danger as often as league-wide but add more danger when they do (+0.039 and +0.055, against +0.028 and +0.039). Overlaps lead to a shot 23% of the time (league 15%). D. Hall (RCB) is named 1.6× as often as other centre-backs, in 18 high-danger actions, mostly carries and runs; H. Sakai (RB) 1.2×.
 
 **Opposition Scout.** Every team's brief is a web app ([live](https://soccerdata-scoutingreport.up.railway.app/); code in `scout_app/`).
 
@@ -70,6 +72,6 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 
 `submission.ipynb` runs everything from the raw data. Fast mode (`REFIT = False`, default) uses the fitted settings in `models/` and recomputes the rest in about 45 minutes on two cores; results are cached in `cache/`. `REFIT = True` re-fits all models first (about an hour more).
 
-Then run `node scout_app/server.mjs` and open http://localhost:3000 (`python -m scout_app.build --replays` adds example replays).
+Then run `node scout_app/server.mjs` and open http://localhost:3000.
 
 `defence_metrics/` holds the model and pipeline, `models/` the fitted settings, `scout_app/` the app. MIT licence (`LICENSE.md`).
